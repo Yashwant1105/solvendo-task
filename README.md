@@ -4,7 +4,7 @@ Work on the two problems in the Solvendo problem statement.
 
 | Folder | Problem | Status |
 |---|---|---|
-| [problem-a](problem-a/) | The Reconciler: match companies across two registers | Not started |
+| [problem-a](problem-a/) | The Reconciler: match companies across two registers | In progress: loading and name cleaning |
 | [problem-b](problem-b/) | The Verifier: check thirty statements against official documents | Not started |
 | [prompt-history](prompt-history/) | AI conversations used during the work | To be added |
 

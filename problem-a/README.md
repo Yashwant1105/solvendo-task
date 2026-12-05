@@ -14,3 +14,11 @@ Find the rows in `register_a.csv` and `register_b.csv` that refer to the same co
 - [ ] `matches.csv`: two columns, no header
 - [ ] `claims.json`: expected precision, recall, F1 and how they were measured
 - [ ] Format checker passes
+
+## Tests
+
+Run from this folder (standard library only):
+
+```
+python -m unittest discover -s tests -t .
+```

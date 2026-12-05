@@ -1,0 +1,1 @@
+"""Reconcile two company registers."""
