@@ -10,7 +10,7 @@ Find the rows in `register_a.csv` and `register_b.csv` that refer to the same co
 
 - [x] `run.sh`, called as `./run.sh register_a.csv register_b.csv matches.csv`
 - [x] Code
-- [ ] `SETUP.md`, if anything needs installing
+- [x] `SETUP.md`
 - [ ] `matches.csv`: two columns, no header
 - [ ] `claims.json`: expected precision, recall, F1 and how they were measured
 - [ ] Format checker passes
@@ -22,7 +22,7 @@ Find the rows in `register_a.csv` and `register_b.csv` that refer to the same co
 ```
 
 Python 3 standard library only. Set `PYTHON` to use an interpreter other than
-`python3`. About 12 seconds on a Windows laptop; not yet timed on Linux.
+`python3`. About 17–25 seconds on Linux with one CPU; see `SETUP.md`.
 
 ## How it works
 
