@@ -1,4 +1,5 @@
 """Normalise company names and separate the legal suffix."""
+import functools
 import re
 
 # canonical suffix -> spellings, written without dots or commas
@@ -72,6 +73,7 @@ def _within_one_edit(a, b):
     return short[i:] == long_[i + 1:]
 
 
+@functools.lru_cache(maxsize=None)
 def _repair(token):
     if len(token) < 6:
         return token

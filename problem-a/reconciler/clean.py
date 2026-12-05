@@ -1,0 +1,32 @@
+"""Turn raw register rows into cleaned records."""
+from typing import FrozenSet, NamedTuple, Optional
+
+from .dates import Date, parse_date
+from .names import normalise_name
+from .places import CityIndex, split_city_address, street_key
+
+
+class Company(NamedTuple):
+    record_id: str
+    name: str                # core name without the legal suffix
+    suffix: str
+    jurisdiction: str
+    cities: FrozenSet[str]
+    street: str
+    date: Optional[Date]
+
+
+def _clean_row(row, city_index):
+    name, suffix = normalise_name(row["name"])
+    jurisdiction = row["jurisdiction"].upper()
+    city, street = split_city_address(row["city"], row["address_line"])
+    return Company(row["record_id"], name, suffix, jurisdiction,
+                   city_index.resolve(city, jurisdiction),
+                   street_key(street), parse_date(row["incorporated"]))
+
+
+def clean_registers(rows_a, rows_b):
+    """Clean both registers together. registry_ref is deliberately dropped."""
+    city_index = CityIndex(rows_a + rows_b)
+    return ([_clean_row(r, city_index) for r in rows_a],
+            [_clean_row(r, city_index) for r in rows_b])
