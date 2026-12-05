@@ -40,7 +40,10 @@ cd problem-a
 python3 -m unittest discover -s tests -t .
 ```
 
-One test is skipped unless the provided dataset is present in `../data/problem-a/`.
+Three tests are skipped unless the provided dataset is present in `../data/problem-a/`. Two of them are regression tests that run the full pipeline once, which takes about 20 seconds:
+
+- `test_regression_score`: precision, recall and F1 on the 2,000 development rows must stay within 0.01 of the recorded values. These rows are the training data, so this is a guard against regressions, not a quality estimate. The holdout rows are never read.
+- `test_regression_output`: the output must match the committed `matches.csv` byte for byte. After an intended change, regenerate `matches.csv` with `run.sh` and commit it.
 
 ## Linux test results
 
