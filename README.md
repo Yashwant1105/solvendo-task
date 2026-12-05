@@ -72,6 +72,9 @@ byte-identical to the committed `matches.csv`.
   only: the `registry_ref` digits became a candidate route and two features.
   The holdout was not used again, so the submitted program has
   cross-validation scores but no holdout score of its own.
+- The `registry_ref` feature was chosen after looking at the full development
+  data, the same rows the cross-validation scores. Its 0.971 may therefore be
+  slightly optimistic.
 - Caveat: before the split, the whole sample key was used for initial data
   exploration and to spot three suffix spellings (`P Ltd`, `Pet. Ltd.`, glued
   `Pte Ltd`), so the holdout is not completely unseen.
@@ -83,7 +86,7 @@ cd problem-a
 python3 -m unittest discover -s tests -t .
 ```
 
-65 tests. Three of them need the dataset in `data/problem-a/` and are skipped
+67 tests. Three of them need the dataset in `data/problem-a/` and are skipped
 without it:
 - `test_regression_score` checks that precision, recall and F1 on the
   development rows stay within 0.01 of the recorded values.
