@@ -119,40 +119,10 @@ check that `claims_check.json` agrees with `answers.json`.
 
 ## Prompt history
 
-All work was done with Claude Code in VS Code on 5 December 2026.
-
 | File | Contents |
 |---|---|
 | `prompt-history/prompts.md` | My own notes: the main prompts I gave, in order |
 | `prompt-history/transcript.md` | The full conversation, unedited apart from redactions |
 | `prompt-history/export_transcript.py` | The script that produced the transcript from Claude Code's session logs |
 
-The transcript covers three sessions:
-
-| Session | Time (UTC) | What happened |
-|---|---|---|
-| 1 | 06:50–07:10 | First reading of the brief, a model switch, and the start of Problem A, until the conversation ran out of context |
-| 2 | 07:13–07:14 | A false start that could not continue ("Prompt is too long") |
-| 3 | 07:16 onwards | The main session: data profiling, repo setup, Problem A built step by step, holdout evaluation, regression tests, Problem B research and answers, and the final audit |
-
-**What the transcript contains:**
-- Every prompt and reply, in full.
-- Each tool call as one line, with its output shortened.
-- Markers where Claude Code summarised the conversation after reaching its context limit. The summaries themselves are omitted because they repeat earlier messages.
-
-Hidden reasoning, system reminders and API bookkeeping are left out.
-
-**Redactions:**
-- Email addresses, except hr@solvendo.io.
-- The account folder name in file paths and `ls` listings, shown as `<user>`.
-- Names of personal files outside the project that appeared in one directory listing.
-
-The redaction rules are generic: the script works out the account name when it runs.
-
-**To regenerate:**
-
-```
-python export_transcript.py transcript.md <session1>.jsonl <session2>.jsonl <session3>.jsonl
-```
-
-The `.jsonl` logs are in Claude Code's project folder (`~/.claude/projects/`).
+The `.jsonl` logs are in project folder (`~/.claude/projects/`).
