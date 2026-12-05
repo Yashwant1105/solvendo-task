@@ -53,8 +53,8 @@ CPU time limited to one core (`--cpus 1`). The program is single-threaded.
 
 | Image | Unit tests | Run time (two runs) | Format checker |
 |---|---|---|---|
-| `python:3.8-slim` (3.8.20) | pass | 22.5 s, 24.7 s | pass, 31,542 pairs |
-| `python:3.12-slim` (3.12.16) | pass | 19.4 s, 16.5 s | pass, 31,542 pairs |
+| `python:3.8-slim` (3.8.20) | pass (65) | 15.4 s, 15.2 s | pass, 31,577 pairs |
+| `python:3.12-slim` (3.12.16) | pass (65) | 15.2 s, 15.3 s | pass, 31,577 pairs |
 
 Output was byte-identical on both versions and on Windows (Python 3.10).
 Python versions older than 3.8 have not been tested.
