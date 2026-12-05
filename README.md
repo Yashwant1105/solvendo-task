@@ -1,4 +1,4 @@
-# Solvendo Internship 2026
+# Solvendo Internship Task
 
 My work on the two problems in the Solvendo problem statement, plus the AI prompt
 history.
