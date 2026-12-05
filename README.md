@@ -123,6 +123,6 @@ check that `claims_check.json` agrees with `answers.json`.
 |---|---|
 | `prompt-history/prompts.md` | My own notes: the main prompts I gave, in order |
 | `prompt-history/transcript.md` | The full conversation, unedited apart from redactions |
-| `prompt-history/export_transcript.py` | The script that produced the transcript from Claude Code's session logs |
+| `prompt-history/export_transcript.py` | The script that produced the transcript from Claude's session logs |
 
 The `.jsonl` logs are in project folder (`~/.claude/projects/`).
