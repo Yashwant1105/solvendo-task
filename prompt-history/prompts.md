@@ -22,7 +22,3 @@
 22. what were the requirements for problem b? whats the task about
 23. start verifying the claims against primary sources
 24. add the prompt history
-25. 
-
-
-
