@@ -182,7 +182,7 @@ Prompt is too long
 
 ---
 
-## Session 3 (2026-12-05 07:16 to 2026-12-05 14:30 UTC)
+## Session 3 (2026-12-05 07:16 to 2026-12-05 14:51 UTC)
 
 ### User
 
@@ -5897,3 +5897,385 @@ committed: CRLF 0 lone CR 8
 ~~~text
 The file c:\Users\<user>\Downloads\Solvendo Task\repo\prompt-history\export_transcript.py has been updated successfully. (file state is current in your context — no need to Read it back)
 ~~~
+
+~~~text
+CR 0 NUL 0 lines 5899
+privacy hits: 0
+emails: hr@solvendo.io
+prompts.md hash: 5F9BD8A47C24006A476255896D7A9EF98008C02BEBEADE47A92F3C54CDC0F5A4
+i/lf    w/lf    attr/text eol=lf      	prompt-history/transcript.md
+## experiment
+~~~
+
+`tool: PowerShell` {"command": "$py = \"c:\\Users\\<user>\\Downloads\\Solvendo Task\\.venv\\Scripts\\python.exe\"; \"=== Windows\"; & $py -m unittest discover -s tests -t . 2>&1 | Select-Object -Last 1; & $py ../data/problem-a/check_format.py matches.csv 2>&1 | Select-Object -First 1; cd ../problem-b; & $py -m unittest discover -s tests -t . 2>&1 | Select-Object -Last 1; & $py ../data/problem-b/check_format.py answer … [852 more characters]
+
+~~~text
+=== Windows
+OK
+OK: matches.csv is well-formed — 31,577 unique pairs.
+OK
+OK: answers.json is well-formed — 30 answers.
+===== python:3.8-slim
+
+Python 3.8.20
+Ran 67 tests in 15.160s
+OK
+run 1: 15.2 s wall
+run 2: 19.5 s wall
+run 1 byte-identical to committed matches.csv
+run 2 byte-identical to committed matches.csv
+OK: /tmp/out1.csv is well-formed — 31,577 unique pairs.
+wrong arguments -> exit 2
+network blocked
+Ran 13 tests in 1.570s
+OK
+OK: answers.json is well-formed — 30 answers.
+===== python:3.12-slim
+Python 3.12.16
+Ran 67 tests in 15.895s
+OK
+run 1: 16.5 s wall
+run 2: 15.4 s wall
+run 1 byte-identical to committed matches.csv
+run 2 byte-identical to committed matches. … [179 more characters]
+~~~
+
+`tool: PowerShell` {"command": "\"tools/ + prompts.md changed: [\" + ((git diff --name-only main..experiment -- tools ../prompt-history/prompts.md) -join \",\") + \"]\"; \"train.py L2/threshold: \" + ((Select-String -Path tools/train.py -Pattern \"^(L2|THRESHOLD) =\").Line -join \"; \"); \"co-author lines: \" + (git log --format=%B main..experiment | Select-String \"Co-Authored\").Count; \"authors: \" + ((git log -- … [456 more characters]
+
+~~~text
+tools/ + prompts.md changed: []
+train.py L2/threshold: L2 = 1.0; THRESHOLD = 0.4
+co-author lines: 0
+authors: Yashwant Sahoo <[email redacted]>
+Updating 3295163..de75117
+Fast-forward
+ README.md                                |   36 +-
+ problem-a/SETUP.md                       |    4 +-
+ problem-a/claims.json                    |    2 +-
+ problem-a/matches.csv                    |  267 ++---
+ problem-a/model/scorer.json              |  126 +--
+ problem-a/reconciler/candidates.py       |    6 +
+ problem-a/reconciler/clean.py            |   11 +-
+ problem-a/reconciler/features.py         |    3 +
+ problem-a/tests/test_candidates.py       |   29 +-
+ problem-a/tests/test_features.py   … [952 more characters]
+~~~
+
+`tool: PowerShell` {"command": "git log --format=\"%h %an %ad | %s\" --date=iso main..origin/main; \"--- files\"; git diff --stat main...origin/main", "description": "Inspect the new remote commits"}
+
+~~~text
+9a07ac0 Yashwant Sahoo 2026-12-05 17:31:51 +0530 | Updated Readme
+563a20b Yashwant Sahoo 2026-12-05 17:31:08 +0530 | Update README.md
+5ff6209 Yashwant Sahoo 2026-12-05 17:21:29 +0530 | Update README.md
+--- files
+ README.md | 36 +++---------------------------------
+ 1 file changed, 3 insertions(+), 33 deletions(-)
+~~~
+
+`tool: PowerShell` {"command": "git diff 3295163 origin/main", "description": "Show the remote README edits"}
+
+~~~text
+diff --git a/README.md b/README.md
+index b4422c3..5d41ede 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+[personal file name redacted]
+[personal file name redacted]
+ 
+ My work on the two problems in the Solvendo problem statement, plus the AI prompt
+ history.
+@@ -119,40 +119,10 @@ check that `claims_check.json` agrees with `answers.json`.
+ 
+ ## Prompt history
+ 
+-All work was done with Claude Code in VS Code on 5 December 2026.
+-
+ | File | Contents |
+ |---|---|
+ | `prompt-history/prompts.md` | My own notes: the main prompts I gave, in order |
+ | `prompt-history/transcript.md` | The full conversation, unedited apart from redactions |
+-| `prompt-history/export_transcript.py` | The script th … [1645 more characters]
+~~~
+
+`tool: PowerShell` {"command": "git rebase origin/main 2>&1 | Select-Object -Last 2; git status --short --branch; \"--- difference from tested experiment tree:\"; git diff --stat experiment main; \"--- README now differs from tested version only by:\"; git diff experiment main -- ../README.md | Select-String \"^[+-]\" | Select-String -NotMatch \"^(\\+\\+\\+|---)\" | Select-Object -First 6", "description": "Rebase lo … [35 more characters]
+
+~~~text
+Rebasing (9/9)
+Successfully rebased and updated refs/heads/main.
+## main...origin/main [ahead 9]
+--- difference from tested experiment tree:
+ README.md | 36 +++---------------------------------
+ 1 file changed, 3 insertions(+), 33 deletions(-)
+--- README now differs from tested version only by:
+
+[personal file name redacted]
+[personal file name redacted]
+-All work was done with Claude Code in VS Code on 5 December 2026.
+-
+-| `prompt-history/export_transcript.py` | The script that produced the transcript from Claude Code's session logs |
+-
+~~~
+
+**Claude:**
+
+The rebase was clean. The only difference from the fully tested tree is your README text; all code, the model, the outputs and the tests are identical. Pushing `main` only:
+
+`tool: PowerShell` {"command": "\"co-author lines: \" + (git log --format=%B origin/main..main | Select-String \"Co-Authored\").Count; \"authors/committers: \" + ((git log --format=\"%an <%ae> / %cn\" origin/main..main | Sort-Object -Unique) -join \", \"); git push origin main 2>&1; git fetch -q origin; \"local main:  \" + (git rev-parse main); \"remote main: \" + (git rev-parse origin/main); \"remote heads: \" + (( … [181 more characters]
+
+~~~text
+co-author lines: 0
+authors/committers: Yashwant Sahoo <[email redacted]> / Yashwant Sahoo
+To https://github.com/Yashwant1105/solvendo-task.git
+   9a07ac0..c652d03  main -> main
+local main:  c652d03921edc095918078437665bde64b3cb54a
+remote main: c652d03921edc095918078437665bde64b3cb54a
+remote heads: c652d03921edc095918078437665bde64b3cb54a	refs/heads/main
+## main...origin/main
+c652d03 Normalise line endings in the transcript export and re-export
+c3e9b02 Keep test_candidates.py ASCII-only
+e9c6a60 Re-export transcript to include the registry_ref experiment
+243f943 Update Linux test results (67 tests)
+d9af04a Note that the registry_ref cross-validation score may be slightly optimi … [308 more characters]
+~~~
+
+**Claude:**
+
+The `registry_ref` change is on GitHub. Local and remote `main` are both at **`c652d03921edc095918078437665bde64b3cb54a`**, and `main` is the only branch on the remote.
+
+**The push needed one step you didn't approve.** The first push was rejected because remote `main` had 3 commits that weren't here: your own README edits made on GitHub (17:21–17:31 IST, the new title and the shorter Prompt history section). A fast-forward was no longer possible. Your edits and mine touch different parts of the README, so I rebased the 9 local commits on top of yours instead of forcing. Your edits are kept, and the only difference from the tested tree is your README text. Because of the rebase, the commit hashes differ from the ones I quoted earlier.
+
+**Changes:**
+- `ref_digits()` now reads only ASCII digits. On this data the output is unchanged, so no retraining was needed.
+- New tests cover repeated reference keys and non-ASCII digits. The test file is ASCII-only.
+- The README now says the ref feature was chosen after looking at the full development data, so the 0.971 cross-validation score may be slightly optimistic.
+- L2 is still 1.0 and the threshold 0.4. No frequency cap was added.
+- I made one change you didn't ask for. Carriage returns from Windows command output made Git treat the transcript as a binary file, so I added a one-line fix to the exporter to normalise line endings.
+
+**Checks on the final commit:**
+
+| | Windows | Linux, Python 3.8.20 | Linux, Python 3.12.16 |
+|---|---|---|---|
+| Problem A tests | 67 pass | 67 pass | 67 pass |
+| Problem B tests | 13 pass | 13 pass | 13 pass |
+| Format checkers (A and B) | pass | pass | pass |
+| `matches.csv` byte-identical (31,577 pairs) | yes | yes | yes |
+| Run time | — | 15.2 s, 19.5 s | 16.5 s, 15.4 s |
+
+The Linux runs were offline with one CPU, as before.
+
+**Holdout and other guards:**
+- No holdout labels were read.
+- `tools/`, holdout result and holdout IDs are unchanged.
+- `claims.json` values are still 0.98, 0.96 and 0.97.
+- All commits are by you, with no co-author lines.
+
+**Transcript:** re-exported from the three session logs, and the privacy scan is clean. The only email left is hr@solvendo.io. `prompts.md` has the same hash before and after. The export stops partway through this last step, so it doesn't include the push.
+
+**Local `experiment` branch:** it still holds the commits from before the rebase, so its hashes differ from `main` even though the code is the same. It wasn't pushed. I can delete it or reset it to `main` if you want.
+
+### User
+
+get me the metrics comparison between the latest commit and the earlier
+
+**Claude:**
+
+Here's how the earlier commit (`3295163`) compares with the latest (`c652d03`). Every figure below was already measured; I didn't rerun anything or open the holdout.
+
+### Development cross-validation (grouped 5-fold, 2,000 rows, threshold 0.4)
+This is the only fair head-to-head, since both versions are scored on the same rows in the same way.
+
+| | Earlier | Latest | Change |
+|---|---|---|---|
+| Precision | 0.986 | 0.987 | +0.001 |
+| Recall | 0.953 | 0.956 | +0.003 |
+| **F1** | **0.969** | **0.971** | **+0.002** |
+| Spread of F1 across folds | 0.969 ± 0.010 | 0.971 ± 0.009 | — |
+
+The latest figure may be slightly optimistic, because the ref feature was chosen after looking at these same rows.
+
+### Holdout (500 rows, scored once)
+
+| | Earlier | Latest |
+|---|---|---|
+| Precision / Recall / F1 | 0.991 / 0.967 / 0.979 | none |
+| 90% range for F1 | 0.970–0.988 | — |
+
+The holdout was used once, on the earlier version. The latest version has no holdout score.
+
+### In-sample development scores (the regression-test values)
+The model was trained on these rows, so they only guard against regressions and say nothing about quality.
+
+| | Earlier | Latest |
+|---|---|---|
+| Precision | 0.9874 | 0.9890 |
+| Recall | 0.9542 | 0.9573 |
+| F1 | 0.9705 | 0.9729 |
+
+### Claims (`claims.json`)
+Unchanged at precision 0.98, recall 0.96, F1 0.97.
+
+### Output and runtime
+
+| | Earlier | Latest |
+|---|---|---|
+| Pairs in `matches.csv` | 31,542 | 31,577 (151 added, 116 removed) |
+| Development pairs reachable by candidate search | 96.2% | 96.4% |
+| Features | 19 | 21 |
+| Tests | 63 | 67 |
+| Linux run time (one CPU) | about 16–25 s | about 14–20 s |
+
+The 90-second limit is met easily either way; the run-time difference is just run-to-run variation, not a real change.
+
+**Bottom line:** the latest version is about +0.002 F1 better on cross-validation, from roughly 4–5 extra correct pairs out of 1,311, mostly through recall. That's a small gain but a consistent one.
+
+### User
+
+whats this? whats holdin
+
+**Claude:**
+
+That screenshot shows the README's old summary row. Let me check what `main` has now.
+
+`tool: PowerShell` {"command": "git show origin/main:README.md | Select-Object -First 12; git log --oneline -3 origin/main -- ../README.md", "description": "Show README summary table on remote main"}
+
+~~~text
+[personal file name redacted]
+
+My work on the two problems in the Solvendo problem statement, plus the AI prompt
+history.
+
+| Folder | Problem | Result |
+|---|---|---|
+| [problem-a](problem-a/) | The Reconciler: match companies across two registers | Claimed precision 0.98, recall 0.96, F1 0.97 (see [Evaluation](#evaluation)) |
+| [problem-b](problem-b/) | The Verifier: judge thirty statements against official documents | 30 answers; expected 27 correct, expected Brier score 0.16 |
+| [prompt-history](prompt-history/) | How the work was done with AI | My prompt notes and the full conversation |
+
+The provided datasets and format checkers are not in this repository. To run
+d9af04a Note t … [155 more characters]
+~~~
+
+**Claude:**
+
+Your screenshot shows an **old version** of the README. On GitHub `main` (`c652d03`), that row now reads:
+
+> Claimed precision 0.98, recall 0.96, F1 0.97 (see Evaluation)
+
+I changed it in commit `97fedd4` because the holdout figures (0.991 / 0.967 / 0.979) belong to the first version of the program, not the one you've now submitted. You're probably looking at a cached page or an older commit. Refresh the repo's main page, and check that the branch selector says `main` and the latest commit is `c652d03`.
+
+**What "holdout" means:**
+- The sample key you were given has 2,500 labelled A rows. At the very start I set **500 of them aside**, chosen with a fixed random seed, and never used them for building or tuning anything. That set is the holdout.
+- I built everything (cleaning, features, model weights, threshold) using only the other **2,000 development rows**.
+- When the first version was finished, I scored it **once** on the 500 holdout rows: precision 0.991, recall 0.967, F1 0.979. Because the model had never seen those rows, that's an honest estimate of how it does on new data, like Solvendo's hidden test.
+- It can only be used once. If you check a holdout, change the model and check again, you're effectively tuning on it, and it stops being an honest test. That's why the `registry_ref` version was judged with cross-validation on the development rows instead, and why the README now separates the two:
+  - **Holdout (first version):** 0.991 / 0.967 / 0.979
+  - **Cross-validation (submitted version):** 0.987 / 0.956 / 0.971
+  - **Claims:** 0.98 / 0.96 / 0.97, the cautious figures that go into `claims.json`
+
+### User
+
+okay then now whats left to be done
+
+**Claude:**
+
+Only the submission itself is left. Both problems are finished, verified and on GitHub at `c652d03`. The deadline is Sunday 6 Dec, 23:59 IST.
+
+1. **Choose how to submit:**
+   - **Repo link:** it's private, so either add Solvendo as a collaborator or make it public. Anyone opening it sees the README first.
+   - **Zip (`yourname.zip`):** I can build it from a clean export of `main`, so no data, `.venv` or local files get in. It would have `problem-a/`, `problem-b/` and `prompt-history/` folders, matching the brief's "folder per problem" layout.
+   - You can also send both.
+2. **Optional: re-export the transcript one last time.** The current one stops just before the final push. One more export and commit would make it complete, but it isn't required.
+3. **Optional: tidy the local `experiment` branch.** It holds the commits from before the rebase and was never pushed. I can delete it or reset it to `main`; it doesn't affect the submission either way.
+4. **Send the email to hr@solvendo.io.** That's yours to do. Attach the zip and/or include the repo link, and mention that the prompt history is in `prompt-history/`.
+
+Shall I build the zip, do the final transcript export, or both?
+
+### User
+
+get me final folder structure
+
+`tool: PowerShell` {"command": "git -C .. ls-tree -r --name-only main", "description": "List all files tracked on main"}
+
+~~~text
+.gitattributes
+.gitignore
+README.md
+problem-a/SETUP.md
+problem-a/claims.json
+problem-a/matches.csv
+problem-a/model/scorer.json
+problem-a/reconciler/__init__.py
+problem-a/reconciler/__main__.py
+problem-a/reconciler/candidates.py
+problem-a/reconciler/clean.py
+problem-a/reconciler/dates.py
+problem-a/reconciler/features.py
+problem-a/reconciler/model.py
+problem-a/reconciler/names.py
+problem-a/reconciler/pipeline.py
+problem-a/reconciler/places.py
+problem-a/reconciler/records.py
+problem-a/reconciler/scorer.py
+problem-a/reconciler/vocab.py
+problem-a/run.sh
+problem-a/tests/__init__.py
+problem-a/tests/full_run.py
+problem-a/tests/test_candidates.py
+problem-a/tests/test_dates.py
+problem-a/tests/test_eva … [938 more characters]
+~~~
+
+**Claude:**
+
+This is everything on `main` (`c652d03`), 56 files in all. Files marked ★ are the ones the brief requires.
+
+```
+solvendo-task/
+├── README.md                    overview, results, how to run everything
+├── .gitignore                   keeps data/ and .venv out
+├── .gitattributes               forces LF line endings
+│
+├── problem-a/                   The Reconciler
+│   ├── run.sh                ★  ./run.sh register_a.csv register_b.csv matches.csv
+│   ├── matches.csv           ★  31,577 pairs, no header
+│   ├── claims.json           ★  expected P 0.98, R 0.96, F1 0.97, plus how measured
+│   ├── SETUP.md              ★  requirements, run instructions, Linux test results
+│   ├── reconciler/           ★  the program (standard library only)
+│   │   ├── __main__.py, pipeline.py         entry point and full run
+│   │   ├── records.py                       CSV loading
+│   │   ├── clean.py, names.py, vocab.py,    cleaning: names, typos, cities,
+│   │   │   places.py, dates.py              addresses, dates, ref digits
+│   │   ├── candidates.py                    candidate search (6 routes)
+│   │   ├── features.py                      21 comparison features
+│   │   └── model.py, scorer.py              logistic regression and loading
+│   ├── model/
+│   │   └── scorer.json       ★  trained weights and threshold
+│   ├── tools/                   development only, not needed to run
+│   │   ├── split.py, holdout_ids.txt        fixed 2,000 / 500 split
+[personal file name redacted]
+│   │   ├── candidate_report.py              candidate recall per route
+│   │   └── evaluate_holdout.py, holdout_result.json   the one holdout run
+│   └── tests/                   67 tests (13 files plus a shared helper)
+│
+├── problem-b/                   The Verifier
+│   ├── answers.json          ★  30 verdicts, confidence, source, reasoning
+│   ├── claims_check.json     ★  expected 27 correct, expected Brier 0.16
+│   ├── evidence.md              official source and deciding quote per claim
+│   ├── tools/brier.py           scoring rule and expected-score calculation
+│   └── tests/                   13 tests (scoring and answer consistency)
+│
+└── prompt-history/           ★  prompt history
+    ├── prompts.md               your own prompt notes
+    ├── transcript.md            full redacted conversation
+    └── export_transcript.py     script that produced the transcript
+```
+
+These aren't in the repo, and won't be in a zip built from it:
+- `data/`: the provided datasets and format checkers
+- `.venv/`
+
+### User
+
+do the final transcript export
+
+`tool: PowerShell` {"command": "$py = \"c:\\Users\\<user>\\Downloads\\Solvendo Task\\.venv\\Scripts\\python.exe\"; $p = \"C:/Users/<user>/.claude/projects/c--Users-<user>-Downloads-Solvendo-Task\"; git status --short --branch; cd ../prompt-history; $h = (Get-FileHash prompts.md).Hash; & $py export_transcript.py transcript.md \"$p/06409d68-b8c1-446a-83f2-82bbbc7f4ec8.jsonl\" \"$p/94c7a2c2-8f95-4559-8cc5-c … [857 more characters]
