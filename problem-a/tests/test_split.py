@@ -32,6 +32,12 @@ class Split(unittest.TestCase):
             self.assertEqual(len(chosen), 10)
             self.assertIn(len(chosen & {"A000001", "A000002", "A000003"}), (0, 3))
 
+    def test_folds_keep_groups_together_and_are_balanced(self):
+        folds = split.assign_folds(toy_key(), k=4)
+        self.assertEqual(len({folds[a] for a in ("A000001", "A000002", "A000003")}), 1)
+        sizes = [list(folds.values()).count(f) for f in range(4)]
+        self.assertLessEqual(max(sizes) - min(sizes), 3)
+
     def test_load_key_keeps_holdout_out_of_dev(self):
         with tempfile.TemporaryDirectory() as folder:
             key_path = os.path.join(folder, "key.csv")

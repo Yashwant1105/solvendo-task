@@ -59,6 +59,18 @@ def choose_holdout(key, size=HOLDOUT_SIZE, seed=SEED):
     return sorted(chosen)
 
 
+def assign_folds(key, k=5, seed=SEED):
+    """Return {a_id: fold number}, keeping linked rows in the same fold."""
+    def rank(group):
+        return hashlib.sha256(f"fold:{seed}:{group[0]}".encode()).hexdigest()
+
+    folds = {}
+    for n, group in enumerate(sorted(groups(key), key=rank)):
+        for a in group:
+            folds[a] = n % k
+    return folds
+
+
 def load_holdout_ids(path=HOLDOUT_PATH):
     with open(path, encoding="utf-8") as f:
         return {line.strip() for line in f if line.strip()}
