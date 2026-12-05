@@ -27,10 +27,26 @@ def first_word_keys(company):
     return company.name.split()[:1]
 
 
+def street_keys(company):
+    """Street address in each possible city, for renamed or nameless records."""
+    if not company.street:
+        return []
+    return [(company.street, city) for city in company.cities] or [company.street]
+
+
+def date_keys(company):
+    """Each reading of a full incorporation date (a year alone is too common)."""
+    if not company.date:
+        return []
+    return [(company.date.year, md) for md in company.date.month_days]
+
+
 ROUTES = {
     "name": Route(name_keys),
     "squashed": Route(squashed_keys),
     "first_word": Route(first_word_keys, limit=3),
+    "street": Route(street_keys),
+    "date": Route(date_keys),
 }
 
 

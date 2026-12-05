@@ -1,6 +1,7 @@
 import unittest
 
-from reconciler.candidates import Route, find_candidates
+from reconciler.candidates import Route, date_keys, find_candidates, street_keys
+from reconciler.dates import parse_date
 from reconciler.clean import Company
 
 
@@ -33,6 +34,18 @@ class FindCandidates(unittest.TestCase):
              company("acme steel", "GB"), company("acme steel works", "FR")]
         first = {"first": Route(lambda c: c.name.split()[:1], limit=2)}
         self.assertEqual(sorted(find_candidates(a, b, first)), [(0, 1), (0, 2)])
+
+
+class OtherKeys(unittest.TestCase):
+    def test_street_key_per_city(self):
+        c = company("x")._replace(street="34 compound", cities=frozenset({"osaka"}))
+        self.assertEqual(street_keys(c), [("34 compound", "osaka")])
+        self.assertEqual(street_keys(company("x")), [])
+
+    def test_date_keys_need_month_and_day(self):
+        both = company("x")._replace(date=parse_date("03/02/1965"))
+        self.assertEqual(sorted(date_keys(both)), [(1965, (2, 3)), (1965, (3, 2))])
+        self.assertEqual(date_keys(company("x")._replace(date=parse_date("1965"))), [])
 
 
 if __name__ == "__main__":
