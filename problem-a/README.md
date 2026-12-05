@@ -11,9 +11,9 @@ Find the rows in `register_a.csv` and `register_b.csv` that refer to the same co
 - [x] `run.sh`, called as `./run.sh register_a.csv register_b.csv matches.csv`
 - [x] Code
 - [x] `SETUP.md`
-- [ ] `matches.csv`: two columns, no header
-- [ ] `claims.json`: expected precision, recall, F1 and how they were measured
-- [ ] Format checker passes
+- [x] `matches.csv`: two columns, no header (31,542 pairs)
+- [x] `claims.json`: expected precision 0.98, recall 0.96, F1 0.97
+- [x] Format checker passes
 
 ## Running
 
@@ -46,7 +46,8 @@ python -m unittest discover -s tests -t .
 
 500 of the 2,500 sample-key rows are held out (`tools/holdout_ids.txt`, seed in
 `tools/split.py`). Tuning reads labels only through `tools.split.load_key`, which
-excludes them. They are scored once, at the end.
+excludes them. They were scored once, after the model was final: precision 0.991, recall 0.967,
+F1 0.979 (`tools/holdout_result.json`). Nothing was changed afterwards.
 
 Caveat: before the split was made, the whole sample key was used for initial data
 exploration and to spot three suffix spellings (`P Ltd`, `Pet. Ltd.`, glued

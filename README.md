@@ -4,7 +4,7 @@ Work on the two problems in the Solvendo problem statement.
 
 | Folder | Problem | Status |
 |---|---|---|
-| [problem-a](problem-a/) | The Reconciler: match companies across two registers | In progress: run.sh works; Linux test and holdout check pending |
+| [problem-a](problem-a/) | The Reconciler: match companies across two registers | Done: holdout F1 0.979, claims written |
 | [problem-b](problem-b/) | The Verifier: check thirty statements against official documents | Not started |
 | [prompt-history](prompt-history/) | AI conversations used during the work | To be added |
 

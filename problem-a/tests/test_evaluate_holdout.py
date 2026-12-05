@@ -32,7 +32,6 @@ class Evaluate(unittest.TestCase):
         c = claims(point, {"f1": [0.8, 0.9]})
         self.assertEqual((c["expected_precision"], c["expected_recall"],
                           c["expected_f1"]), (0.89, 0.79, 0.84))
-        self.assertIn("one paragraph", "one paragraph")
         self.assertNotIn("\n", c["how_you_measured"])
 
 

@@ -1,0 +1,6 @@
+{
+ "expected_precision": 0.98,
+ "expected_recall": 0.96,
+ "expected_f1": 0.97,
+ "how_you_measured": "The 2,500-row sample key was split once, with a fixed seed and keeping rows that share a B record together, into 2,000 development rows and 500 holdout rows. All design choices, the features, the logistic regression weights and the threshold were chosen using only the development rows, where grouped 5-fold cross-validation gave precision 0.986, recall 0.953 and F1 0.969. The finished program was then run once on the full registers and scored on the 500 holdout rows (338 true pairs): precision 0.991, recall 0.967, F1 0.979; resampling the holdout rows gives a 90% range for F1 of 0.970 to 0.988. Precision is measurable because the key lists every correct match for each sampled A row. The claims are the holdout figures minus 0.01, a margin set before scoring, because the hidden files may be noisier or differently distributed, and because the whole sample key was looked at during early data exploration, so the holdout is not entirely unseen. About 4% of true pairs have unrelated names and no shared address or date; recall cannot reach them."
+}
