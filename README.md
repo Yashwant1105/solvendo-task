@@ -5,7 +5,7 @@ history.
 
 | Folder | Problem | Result |
 |---|---|---|
-| [problem-a](problem-a/) | The Reconciler: match companies across two registers | Holdout precision 0.991, recall 0.967, F1 0.979; claimed 0.98 / 0.96 / 0.97 |
+| [problem-a](problem-a/) | The Reconciler: match companies across two registers | Claimed precision 0.98, recall 0.96, F1 0.97 (see [Evaluation](#evaluation)) |
 | [problem-b](problem-b/) | The Verifier: judge thirty statements against official documents | 30 answers; expected 27 correct, expected Brier score 0.16 |
 | [prompt-history](prompt-history/) | How the work was done with AI | My prompt notes and the full conversation |
 
@@ -32,7 +32,7 @@ machine and unseen data. Scored by F1 on matched pairs.
 | `run.sh` | `./run.sh register_a.csv register_b.csv matches.csv` |
 | `reconciler/`, `model/scorer.json` | The program and its trained weights |
 | `SETUP.md` | Requirements (Python 3.8+, standard library only, nothing to install, no internet), run instructions and Linux test results |
-| `matches.csv` | 31,542 pairs, two columns, no header |
+| `matches.csv` | 31,577 pairs, two columns, no header |
 | `claims.json` | Expected precision 0.98, recall 0.96, F1 0.97, and how they were measured |
 
 The official format checker passes. On Linux, offline and limited to one CPU,
@@ -44,9 +44,12 @@ byte-identical to the committed `matches.csv`.
 1. `reconciler/clean.py` normalises names, legal suffixes, cities, addresses and dates.
 2. `reconciler/candidates.py` shortlists B records for each A record: same name,
    same name without spaces, the closest names sharing a first word, same street,
-   or same incorporation date. Records in conflicting jurisdictions are never paired.
-3. `reconciler/features.py` computes 19 comparison features per pair. Name
-   similarity uses character-trigram Jaccard.
+   same incorporation date, or same registry reference digits. Records in
+   conflicting jurisdictions are never paired.
+3. `reconciler/features.py` computes 21 comparison features per pair. Name
+   similarity uses character-trigram Jaccard. The registry reference is
+   compared by its digits only, because the two registers prefix it with `A`
+   and `B`.
 4. `model/scorer.json` holds logistic regression weights and a threshold, fitted by
    `tools/train.py` on the 2,000 development rows of the sample key.
 
@@ -55,10 +58,20 @@ byte-identical to the committed `matches.csv`.
 - 500 of the 2,500 sample-key rows are held out (`tools/holdout_ids.txt`, seed
   in `tools/split.py`). All tuning reads labels through `tools.split.load_key`,
   which leaves them out.
-- Grouped 5-fold cross-validation on the development rows gave F1 0.969.
-- The holdout was scored once, after the model was final: precision 0.991,
-  recall 0.967, F1 0.979 (`tools/holdout_result.json`). Nothing changed afterwards.
-- The claims are the holdout figures minus 0.01.
+- **Claims** (`claims.json`): precision 0.98, recall 0.96, F1 0.97. These are
+  expected scores on the hidden data, set as the first version's holdout
+  figures minus 0.01.
+
+| Figures | Program | Data | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Holdout, scored once (`tools/holdout_result.json`) | First version (19 features) | 500 holdout rows | 0.991 | 0.967 | 0.979 |
+| Grouped 5-fold cross-validation | First version | 2,000 development rows | 0.986 | 0.953 | 0.969 |
+| Grouped 5-fold cross-validation | **Submitted** (21 features) | 2,000 development rows | 0.987 | 0.956 | 0.971 |
+
+- After the holdout was scored, one change was made, using development rows
+  only: the `registry_ref` digits became a candidate route and two features.
+  The holdout was not used again, so the submitted program has
+  cross-validation scores but no holdout score of its own.
 - Caveat: before the split, the whole sample key was used for initial data
   exploration and to spot three suffix spellings (`P Ltd`, `Pet. Ltd.`, glued
   `Pte Ltd`), so the holdout is not completely unseen.
@@ -70,7 +83,7 @@ cd problem-a
 python3 -m unittest discover -s tests -t .
 ```
 
-63 tests. Three of them need the dataset in `data/problem-a/` and are skipped
+65 tests. Three of them need the dataset in `data/problem-a/` and are skipped
 without it:
 - `test_regression_score` checks that precision, recall and F1 on the
   development rows stay within 0.01 of the recorded values.
