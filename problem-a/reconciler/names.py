@@ -57,7 +57,7 @@ _PATTERNS = sorted(
 )
 
 
-def _within_one_edit(a, b):
+def within_one_edit(a, b):
     """True if a equals b after at most one insert, delete, swap or replace."""
     if a == b:
         return True
@@ -78,7 +78,7 @@ def _repair(token):
     if len(token) < 6:
         return token
     for word in _REPAIRABLE:
-        if _within_one_edit(token, word):
+        if within_one_edit(token, word):
             return word
     return token
 
