@@ -127,8 +127,9 @@ def export(paths, out_path, extra_words=()):
         sections.append(f"## Session {n} ({stamps[0][:16].replace('T', ' ')} to "
                         f"{stamps[-1][:16].replace('T', ' ')} UTC)\n\n"
                         + "\n\n".join(b for b in body if b))
+    text = "\n\n---\n\n".join(sections).replace("\r\n", "\n").replace("\r", "\n")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(redact("\n\n---\n\n".join(sections)) + "\n")
+        f.write(redact(text) + "\n")
 
 
 def main(argv):
