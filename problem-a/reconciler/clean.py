@@ -19,8 +19,8 @@ class Company(NamedTuple):
 
 
 def ref_digits(raw):
-    """Digits of a registry reference, e.g. "A52779532" -> "52779532"."""
-    return "".join(ch for ch in raw if ch.isdigit())
+    """ASCII digits of a registry reference, e.g. "A52779532" -> "52779532"."""
+    return "".join(ch for ch in raw if "0" <= ch <= "9")
 
 
 def _clean_row(row, city_index, corrections):

@@ -56,6 +56,21 @@ class OtherKeys(unittest.TestCase):
         self.assertEqual(ref_keys(b[2]), [])
         self.assertEqual(sorted(find_candidates(a, b, {"ref": ROUTES["ref"]})), [(0, 0)])
 
+    def test_repeated_ref_keys_pair_every_copy(self):
+        a = [company("acme", "SG")._replace(ref="52779532"),
+             company("acme", "SG")._replace(ref="52779532")]
+        b = [company("zeta", "SG")._replace(ref="52779532"),
+             company("zeta", "")._replace(ref="52779532"),
+             company("zeta", "GB")._replace(ref="52779532")]
+        found = find_candidates(a, b, {"ref": ROUTES["ref"]})
+        self.assertEqual(sorted(found), [(0, 0), (0, 1), (1, 0), (1, 1)])
+
+    def test_ref_digits_ascii_only(self):
+        self.assertEqual(ref_digits("A0052779532"), "0052779532")
+        self.assertEqual(ref_digits("B 1234-5678"), "12345678")
+        self.assertEqual(ref_digits("A١٢٣"), "")   # Arabic-Indic digits
+        self.assertEqual(ref_digits(""), "")
+
 
 if __name__ == "__main__":
     unittest.main()
