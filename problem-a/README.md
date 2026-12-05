@@ -22,3 +22,13 @@ Run from this folder (standard library only):
 ```
 python -m unittest discover -s tests -t .
 ```
+
+## Holdout
+
+500 of the 2,500 sample-key rows are held out (`tools/holdout_ids.txt`, seed in
+`tools/split.py`). Tuning reads labels only through `tools.split.load_key`, which
+excludes them. They are scored once, at the end.
+
+Caveat: before the split was made, the whole sample key was used for initial data
+exploration and to spot three suffix spellings (`P Ltd`, `Pet. Ltd.`, glued
+`Pte Ltd`). The holdout is therefore not completely unseen.
