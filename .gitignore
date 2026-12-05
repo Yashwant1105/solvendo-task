@@ -1,0 +1,23 @@
+# Provided datasets and checkers (not ours to publish)
+data/
+register_a.csv
+register_b.csv
+sample_key.csv
+check_format.py
+/problem-b/claims.json
+
+# Environments
+.venv/
+venv/
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archives, editor and OS files
+*.zip
+.vscode/
+.DS_Store
+Thumbs.db
