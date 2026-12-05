@@ -41,12 +41,18 @@ def date_keys(company):
     return [(company.date.year, md) for md in company.date.month_days]
 
 
+def ref_keys(company):
+    """Registry reference digits, shared by both registers' copies of a record."""
+    return [company.ref] if company.ref else []
+
+
 ROUTES = {
     "name": Route(name_keys),
     "squashed": Route(squashed_keys),
     "first_word": Route(first_word_keys, limit=3),
     "street": Route(street_keys),
     "date": Route(date_keys),
+    "ref": Route(ref_keys),
 }
 
 

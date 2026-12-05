@@ -1,8 +1,9 @@
 import unittest
 
-from reconciler.candidates import Route, date_keys, find_candidates, street_keys
+from reconciler.candidates import (ROUTES, Route, date_keys, find_candidates, ref_keys,
+                                   street_keys)
 from reconciler.dates import parse_date
-from reconciler.clean import Company
+from reconciler.clean import Company, ref_digits
 
 
 def company(name, jurisdiction=""):
@@ -46,6 +47,14 @@ class OtherKeys(unittest.TestCase):
         both = company("x")._replace(date=parse_date("03/02/1965"))
         self.assertEqual(sorted(date_keys(both)), [(1965, (2, 3)), (1965, (3, 2))])
         self.assertEqual(date_keys(company("x")._replace(date=parse_date("1965"))), [])
+
+    def test_ref_keys_link_registers_by_digits(self):
+        a = [company("acme", "SG")._replace(ref=ref_digits("A52779532"))]
+        b = [company("zeta", "SG")._replace(ref=ref_digits("B52779532")),
+             company("acme", "SG")._replace(ref=ref_digits("B11111111")),
+             company("zeta", "SG")]
+        self.assertEqual(ref_keys(b[2]), [])
+        self.assertEqual(sorted(find_candidates(a, b, {"ref": ROUTES["ref"]})), [(0, 0)])
 
 
 if __name__ == "__main__":

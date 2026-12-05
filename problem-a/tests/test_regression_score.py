@@ -4,7 +4,7 @@ Labels come from split.load_key(..., "dev"), so the 500 holdout rows are never
 read. The model was trained on these rows, so the numbers are in-sample: this
 guards against regressions, it does not estimate quality on unseen data.
 
-Recorded at commit time (P 0.9874, R 0.9542, F1 0.9705), minus TOLERANCE.
+Recorded at commit time (P 0.9890, R 0.9573, F1 0.9729), minus TOLERANCE.
 """
 import unittest
 
@@ -12,9 +12,9 @@ from tests.full_run import DATA_PRESENT, SAMPLE_KEY, SKIP_REASON, full_matches
 from tools.split import load_key
 
 TOLERANCE = 0.01
-FLOORS = {"precision": 0.9874 - TOLERANCE,
-          "recall": 0.9542 - TOLERANCE,
-          "f1": 0.9705 - TOLERANCE}
+FLOORS = {"precision": 0.9890 - TOLERANCE,
+          "recall": 0.9573 - TOLERANCE,
+          "f1": 0.9729 - TOLERANCE}
 
 
 def dev_scores(found, key):

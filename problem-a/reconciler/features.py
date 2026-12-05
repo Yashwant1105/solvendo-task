@@ -24,6 +24,8 @@ FEATURES = (
     "date_conflict",     # different year or different day
     "gap_a",             # name_sim minus the best other candidate for this A
     "gap_b",             # name_sim minus the best other candidate for this B
+    "ref_agree",         # registry reference digits equal
+    "ref_conflict",      # both references filled, digits differ
 )
 
 
@@ -111,5 +113,6 @@ def describe(pairs, a, b):
             *_date(x.date, y.date),
             sim - per_a.best_other(i, sim),
             sim - per_b.best_other(j, sim),
+            *_agree_conflict(x.ref, y.ref, str.__eq__),
         ])
     return rows

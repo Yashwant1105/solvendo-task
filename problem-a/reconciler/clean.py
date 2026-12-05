@@ -15,6 +15,12 @@ class Company(NamedTuple):
     cities: FrozenSet[str]
     street: str
     date: Optional[Date]
+    ref: str = ""            # registry_ref digits; the A/B prefix differs by register
+
+
+def ref_digits(raw):
+    """Digits of a registry reference, e.g. "A52779532" -> "52779532"."""
+    return "".join(ch for ch in raw if ch.isdigit())
 
 
 def _clean_row(row, city_index, corrections):
@@ -24,11 +30,12 @@ def _clean_row(row, city_index, corrections):
     city, street = split_city_address(row["city"], row["address_line"])
     return Company(row["record_id"], name, suffix, jurisdiction,
                    city_index.resolve(city, jurisdiction),
-                   street_key(street), parse_date(row["incorporated"]))
+                   street_key(street), parse_date(row["incorporated"]),
+                   ref_digits(row["registry_ref"]))
 
 
 def clean_registers(rows_a, rows_b):
-    """Clean both registers together. registry_ref is deliberately dropped."""
+    """Clean both registers together."""
     rows = rows_a + rows_b
     city_index = CityIndex(rows)
     corrections = build_corrections(normalise_name(r["name"])[0] for r in rows)

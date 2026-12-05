@@ -51,6 +51,15 @@ class Describe(unittest.TestCase):
         self.assertEqual(year_only["year_agree"], 1.0)
         self.assertEqual(other_day["date_conflict"], 1.0)
 
+    def test_registry_refs(self):
+        x = company("acme")._replace(ref="52779532")
+        same = features(x, company("zeta")._replace(ref="52779532"))
+        other = features(x, company("acme")._replace(ref="11111111"))
+        blank = features(x, company("acme"))
+        self.assertEqual((same["ref_agree"], same["ref_conflict"]), (1.0, 0.0))
+        self.assertEqual((other["ref_agree"], other["ref_conflict"]), (0.0, 1.0))
+        self.assertEqual((blank["ref_agree"], blank["ref_conflict"]), (0.0, 0.0))
+
     def test_blank_names(self):
         f = features(company(""), company("acme"))
         self.assertEqual((f["blank_name"], f["name_sim"], f["first_equal"]),
