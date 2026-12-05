@@ -68,7 +68,8 @@ class OtherKeys(unittest.TestCase):
     def test_ref_digits_ascii_only(self):
         self.assertEqual(ref_digits("A0052779532"), "0052779532")
         self.assertEqual(ref_digits("B 1234-5678"), "12345678")
-        self.assertEqual(ref_digits("A١٢٣"), "")   # Arabic-Indic digits
+        arabic_indic = "".join(map(chr, (0x661, 0x662, 0x663)))
+        self.assertEqual(ref_digits("A" + arabic_indic), "")
         self.assertEqual(ref_digits(""), "")
 
 
